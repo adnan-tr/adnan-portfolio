@@ -1,0 +1,207 @@
+---
+import { career } from '../content/career';
+import portrait from '../assets/profile-review.png';
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-600.css';
+import '@fontsource/inter/latin-700.css';
+
+const linkedin = 'https://www.linkedin.com/in/adnanserhan';
+const skills = [
+  'International B2B sales', 'Strategic account management', 'Partner acquisition',
+  'Commercial negotiation', 'Market expansion', 'Sales forecasting',
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {Astro.site && <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href} />}
+    <meta property="og:title" content="Adnan Serhan · Business Development Manager" />
+    <meta property="og:type" content="website" />
+    {Astro.site && <meta property="og:image" content={new URL(portrait.src, Astro.site).href} />}
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content="Adnan Serhan’s experience in international B2B sales, business development, and strategic partnerships." />
+    <title>Adnan Serhan · Professional portfolio</title>
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to content</a>
+    <header class="top">
+      <div class="shell nav">
+        <a href="#main" class="brand">Adnan Serhan</a>
+        <nav aria-label="Portfolio">
+          <a href="#experience">Experience</a>
+          <a href="#work">Selected work</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="shell">
+      <div class="profile">
+        <img src={portrait.src} alt="Adnan Serhan" width="82" height="82" />
+        <div>
+          <h1>Adnan Serhan</h1>
+          <p class="title">Business Development Manager</p>
+          <p class="headline">International B2B sales, strategic partnerships, and market expansion</p>
+        </div>
+        <div class="identity-contact">
+          <span>Istanbul, Türkiye</span>
+          <a class="button" href={linkedin}>LinkedIn <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <div class="columns">
+        <div class="primary">
+          <section class="box about" aria-labelledby="about">
+            <h2 id="about">About</h2>
+            <p>I develop B2B travel partnerships at Yanolja Go Global across the GCC and wider Middle East and Africa. My work covers commercial negotiations, partner onboarding, and account growth. Before moving into travel distribution, I managed international export sales and distributor relationships at Inoksan.</p>
+          </section>
+
+          <section class="box" aria-labelledby="work">
+            <h2 id="work">Selected work</h2>
+            <div class="work-grid">
+              <article>
+                <p class="source">Yanolja Go Global</p>
+                <h3>Travel agency account growth</h3>
+                <p>Managed <strong>25+ travel agency accounts</strong> and met commercial targets across <strong>three quarters</strong>. Used search, booking, and conversion data to identify growth opportunities.</p>
+              </article>
+              <article>
+                <p class="source">Inoksan</p>
+                <h3>Regional export sales</h3>
+                <p>Secured <strong>$350K+ in new contract value</strong> within 12 months while developing client and distributor relationships in the industrial kitchen sector.</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="box" aria-labelledby="experience">
+            <h2 id="experience">Professional experience</h2>
+            <ol class="timeline">
+              {career.map((entry, index) => (
+                <li>
+                  {'description' in entry ? <details open={index === 0}>
+                    <summary>
+                      <span class="role"><strong>{entry.role}</strong><span>{entry.company}</span></span>
+                      <span class="date">{entry.dates}</span>
+                      <span class="toggle" aria-hidden="true"></span>
+                    </summary>
+                    <p>{entry.description}</p>
+                  </details> : <div class="role-summary">
+                    <span class="role"><strong>{entry.role}</strong><span>{entry.company}</span></span>
+                    <span class="date">{entry.dates}</span>
+                  </div>}
+                </li>
+              ))}
+            </ol>
+          </section>
+        </div>
+
+        <aside class="sidebar" aria-label="Professional details">
+          <section class="box accent">
+            <h2>Core skills</h2>
+            <ul class="skills">{skills.map((skill) => <li>{skill}</li>)}</ul>
+          </section>
+          <section class="box">
+            <h2>AI &amp; digital skills</h2>
+            <ul class="skills ai-skills">
+              <li>AI-assisted business development</li>
+              <li>AI-powered market research</li>
+              <li>Lead generation &amp; prospect research</li>
+              <li>Workflow automation</li>
+              <li>AI agent development</li>
+              <li>Prompt engineering</li>
+              <li>Data analysis &amp; KPI reporting</li>
+            </ul>
+            <p class="tools"><strong>Tools</strong> · n8n, ChatGPT, Claude, Gemini, and Python (basic)</p>
+          </section>
+          <section class="box">
+            <h2>Education</h2>
+            <div class="education"><strong>Rauf Denktas University</strong><span>2018–2020</span><p>Internet and Network Technology Education</p></div>
+            <div class="education"><strong>Arab Open University</strong><span>2008–2012</span><p>Computer/Information Technology Administration and Management</p></div>
+          </section>
+          <section class="box">
+            <h2>Languages</h2>
+            <ul class="language"><li>Arabic <span>Fluent</span></li><li>English <span>Fluent</span></li><li>Turkish</li></ul>
+          </section>
+        </aside>
+      </div>
+      <footer class="contact" id="contact">
+        <div><h2>Get in touch</h2><p><a href="mailto:adnan.serhan@hotmail.com">adnan.serhan@hotmail.com</a></p></div>
+        <a class="button" href={linkedin}>Message me on LinkedIn <span aria-hidden="true">↗</span></a>
+      </footer>
+    </main>
+  </body>
+</html>
+<style is:global>
+  :root { color-scheme: light; --paper:#f7f9fc; --line:#dce4ee; --ink:#263448; --muted:#516278; --accent:#325a84; --wash:#eef5fc; }
+  *, *::before, *::after { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.6 Inter,system-ui,sans-serif; }
+  h1,h2,h3,p,ul,ol { margin:0; }
+  a { color:var(--accent); text-underline-offset:.2em; }
+  a:focus-visible, summary:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+  h1 { font-size:28px; line-height:1.18; letter-spacing:-.028em; }
+  h2 { font-size:18px; line-height:1.3; letter-spacing:-.012em; margin-bottom:8px; }
+  h3 { font-size:15px; line-height:1.35; margin:1px 0 5px; }
+  .shell { width:min(1060px,100% - 40px); margin-inline:auto; }
+  .skip { position:absolute; top:5px; left:5px; z-index:1; background:white; padding:8px 12px; transform:translateY(-150%); }
+  .skip:focus { transform:translateY(0); }
+  .top { background:white; border-bottom:1px solid var(--line); }
+  .nav { min-height:54px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0 15px; }
+  .brand { font-weight:700; text-decoration:none; color:var(--ink); }
+  nav { display:flex; flex-wrap:wrap; gap:0 16px; }
+  nav a { display:inline-flex; align-items:center; min-height:42px; font-size:13px; font-weight:600; text-decoration:none; }
+  nav a:hover, .button:hover { text-decoration:underline; }
+  .profile { display:grid; grid-template-columns:82px minmax(0,1fr) auto; align-items:center; gap:15px; padding:17px 18px; margin:18px 0 14px; background:white; border:1px solid var(--line); border-radius:12px; }
+  .profile img { display:block; max-width:100%; border-radius:50%; background:var(--wash); border:1px solid var(--line); object-fit:cover; }
+  .title { font-weight:600; margin:3px 0; }
+  .headline, .identity-contact span, .date, .source { color:var(--muted); font-size:13px; }
+  .identity-contact { display:grid; justify-items:end; gap:5px; }
+  .button { display:inline-flex; gap:7px; align-items:center; justify-content:center; min-height:39px; padding:5px 11px; background:var(--wash); border:1px solid #cbdcec; border-radius:7px; color:#294e75; font-size:13px; font-weight:700; text-decoration:none; }
+  .columns { display:grid; grid-template-columns:minmax(0,2.1fr) minmax(0,1fr); gap:14px; align-items:start; }
+  .primary,.sidebar { display:grid; gap:14px; min-width:0; }
+  .box { border:1px solid var(--line); border-radius:10px; background:white; padding:13px 15px; }
+  .accent { background:#f0f5fb; }
+  .work-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+  .work-grid article { background:#f5f8fc; border:1px solid var(--line); border-radius:7px; padding:9px 11px; }
+  .work-grid article:nth-child(2) { background:#f7f8f2; border-color:#e0e5d9; }
+  .source { font-weight:600; font-size:12px; }
+  .work-grid p:not(.source), .sidebar p,.timeline details p,.contact p { font-size:14px; }
+  .timeline { list-style:none; padding:0 0 0 14px; margin-left:4px; border-left:1px solid #c5d4e5; }
+  .timeline li { position:relative; }
+  .timeline li::before { content:''; position:absolute; left:-18.5px; top:17px; width:8px; height:8px; border:2px solid #7a9abc; border-radius:50%; background:white; pointer-events:none; }
+  .timeline details, .role-summary { border-bottom:1px solid var(--line); }
+  .timeline li:last-child details { border-bottom:0; }
+  summary,.role-summary { display:grid; grid-template-columns:minmax(0,1fr) auto 13px; gap:6px 9px; align-items:center; padding:7px 0; }
+  summary { cursor:pointer; list-style:none; }
+  summary::-webkit-details-marker { display:none; }
+  summary:hover .role strong { text-decoration:underline; text-underline-offset:.2em; }
+  .role { display:grid; line-height:1.42; }
+  .role span { font-size:13px; color:var(--muted); }
+  .toggle::before { content:'+'; color:var(--accent); font-size:17px; }
+  details[open] .toggle::before { content:'−'; }
+  .timeline details p { padding:0 8px 8px 0; color:var(--muted); }
+  .skills,.language { padding:0; list-style:none; }
+  .skills { display:flex; flex-wrap:wrap; gap:5px; }
+  .skills li { background:white; border:1px solid var(--line); border-radius:5px; padding:2px 7px; font-size:12px; }
+  .sidebar .tools { margin-top:8px; color:var(--muted); font-size:13px; }
+  .education { border-top:1px solid var(--line); padding:6px 0 0; margin-bottom:6px; line-height:1.45; }
+  .education span { display:block; color:var(--muted); font-size:12px; }
+  .education:last-child { margin-bottom:0; }
+  .language li { display:flex; justify-content:space-between; gap:7px; border-top:1px solid var(--line); padding:3px 0; font-size:14px; }
+  .language span { color:var(--muted); font-size:13px; }
+  .contact { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 12px; margin:14px 0 22px; padding:12px 15px; border:1px solid var(--line); border-radius:10px; background:var(--wash); }
+  .contact h2 { margin-bottom:2px; }
+  @media(max-width:760px) { .columns { grid-template-columns:1fr; } .sidebar { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media(max-width:520px) {
+    .shell { width:calc(100% - 24px); }
+    .profile { grid-template-columns:56px minmax(0,1fr); gap:9px; padding:11px; margin-top:12px; }
+    .profile img { width:56px; height:56px; }
+    h1 { font-size:24px; }
+    .identity-contact { grid-column:2; justify-items:start; grid-auto-flow:column; justify-content:start; align-items:center; gap:8px; }
+    .work-grid,.sidebar { grid-template-columns:1fr; }
+    .box { padding:11px 12px; }
+    summary,.role-summary { grid-template-columns:minmax(0,1fr) 13px; }
+    .date { grid-row:2; grid-column:1; }
+    .toggle { grid-row:1; grid-column:2; }
+  }
+</style>
+
